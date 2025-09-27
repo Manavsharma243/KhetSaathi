@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}KhetSaathi | Smart Farming{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-content">
+      <h1 class="hero-title">AI-संचालित स्मार्ट खेती प्लेटफ़ॉर्म</h1>
+      <p class="hero-subtitle">फसल सुझाव, मौसम, मंडी भाव, और खेत प्रबंधन—एक ही जगह।</p>
+      <div class="hero-cta">
+        <a class="btn-primary large" href="/dashboard">Open Dashboard</a>
+        <a class="btn-outline large" href="/fasal-sujhavak">Try Fasal Sujhavak</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="features" id="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-card featured">
+        <h3>Fasal Sujhavak</h3>
+        <p>मिट्टी, मौसम, और बाजार के आधार पर फसल सुझाव।</p>
+      </div>
+      <div class="feature-card">
+        <h3>Mausam Mitra</h3>
+        <p>हाइपर-लोकल मौसम पूर्वानुमान और अलर्ट।</p>
+      </div>
+      <div class="feature-card">
+        <h3>Mandi Bhav</h3>
+        <p>रियल-टाइम मंडी भाव और ट्रेंड।</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

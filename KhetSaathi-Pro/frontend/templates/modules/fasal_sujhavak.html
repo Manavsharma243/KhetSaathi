@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Fasal Sujhavak{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h2>🌾 फसल सुझावक</h2>
+    <p>खेत की स्थितियों के अनुसार सर्वोत्तम फसलें</p>
+  </div>
+</section>
+<section class="container">
+  <div class="crop-cards">
+    {% for item in recommendations %}
+    <div class="crop-card">
+      <h3>{{ item.crop }}</h3>
+      <div class="crop-metrics">
+        <div>Suitability: {{ item.suitability }}%</div>
+        <div>Yield: {{ item.yield }} kg/acre</div>
+        <div>Profit: ₹{{ "{:,}".format(item.profit) }}</div>
+        <div>Sustainability: {{ item.sustainability }}%</div>
+      </div>
+      <button class="btn-outline" onclick="explainCrop('{{ item.crop }}')">क्यों यह फसल?</button>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+<div id="explainModal" class="modal" style="display:none">
+  <div class="modal-content">
+    <h4>Recommendation Rationale</h4>
+    <div id="explainBody"></div>
+    <button class="btn-primary" onclick="closeExplain()">OK</button>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function explainCrop(name){
+  document.getElementById('explainBody').innerText = name + " is suitable due to pH fit, rainfall, and price trend.";
+  document.getElementById('explainModal').style.display='flex';
+}
+function closeExplain(){ document.getElementById('explainModal').style.display='none'; }
+</script>
+{% endblock %}

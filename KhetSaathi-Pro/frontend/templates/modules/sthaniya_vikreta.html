@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sthaniya Vikreta{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h2>🏪 स्थानीय विक्रेता</h2></div></section>
+<section class="container vendor-grid">
+  {% for v in vendors %}
+  <div class="vendor-card">
+    <h4>{{ v.name }}</h4>
+    <p>श्रेणी: {{ v.type }}</p>
+    <p>दूरी: {{ v.distance }} km</p>
+    <button class="btn-primary" onclick="window.open('tel:{{ v.phone }}')">📞 कॉल करें</button>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

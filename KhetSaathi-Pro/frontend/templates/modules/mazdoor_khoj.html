@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Mazdoor Khoj{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h2>👷‍♂️ मजदूर खोज</h2></div></section>
+<section class="container labor-grid">
+  {% for w in labor %}
+  <div class="labor-card {% if w.available %}available{% else %}busy{% endif %}">
+    <h4>{{ w.name }}</h4>
+    <p>कार्य: {{ w.type }}</p>
+    <p>दर: ₹{{ w.rate }}/day</p>
+    <button class="btn-outline" onclick="window.open('tel:{{ w.phone }}')">📞 कॉल</button>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

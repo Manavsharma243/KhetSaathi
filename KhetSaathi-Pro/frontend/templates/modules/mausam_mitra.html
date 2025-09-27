@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Mausam Mitra{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h2>🌤️ मौसम मित्र</h2></div></section>
+<section class="container">
+  <div class="weather-card current">
+    <h3>Current</h3>
+    <p>Temp: {{ weather.current.temp }}°C • {{ weather.current.condition }}</p>
+    <p>Humidity: {{ weather.current.humidity }}%</p>
+  </div>
+  <h3>Forecast</h3>
+  <div class="forecast-grid">
+    {% for d in weather.forecast %}
+    <div class="forecast-card">
+      <strong>{{ d.day }}</strong>
+      <div>High: {{ d.high }}°C</div>
+      <div>Low: {{ d.low }}°C</div>
+      <div>Rain: {{ d.rain }}%</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

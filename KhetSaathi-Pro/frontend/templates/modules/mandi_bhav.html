@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Mandi Bhav{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h2>📈 मंडी भाव</h2></div></section>
+<section class="container">
+  <div class="price-grid">
+    {% for p in prices %}
+    <div class="price-card">
+      <h4>{{ p.crop }}</h4>
+      <div class="price-amount">₹{{ p.price }}/quintal</div>
+      <div class="price-trend {{ p.trend }}">{{ p.trend }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
